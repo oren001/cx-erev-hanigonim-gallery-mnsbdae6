@@ -1,0 +1,495 @@
+```html
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ערב הניגונים - גלריית זיכרונות</title>
+    <meta name="description" content="גלריית תמונות וסרטונים מערב הניגונים המדהים שלנו">
+    <meta property="og:title" content="ערב הניגונים - גלריית זיכרונות">
+    <meta property="og:description" content="גלריית תמונות וסרטונים מערב הניגונים המדהים שלנו">
+    <meta property="og:image" content="https://lh3.googleusercontent.com/pw/AP1GczOXxjA9LNBOl1O1iYKY2Q1VlLc0lMvNi4LJXzj-fZ4oXKFUxGAexBfhPJV3UmQjZBPVWo1HcPkb_EvwfYIKwDGSLKvR8HX7kRBiICfz1xGx1P-e7Zw=w2048">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="">
+    <link rel="preconnect" href="https://lh3.googleusercontent.com">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0f;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        #page-title {
+            text-align: center;
+            font-size: 3rem;
+            margin: 40px 0;
+            background: linear-gradient(135deg, #00d4ff 0%, #0099ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(0, 212, 255, 0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.5));
+            }
+            to {
+                filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.8));
+            }
+        }
+
+        #featured-section {
+            margin-bottom: 60px;
+        }
+
+        .featured-video-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 212, 255, 0.1);
+        }
+
+        .featured-video-wrapper h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #00d4ff;
+            font-size: 1.8rem;
+        }
+
+        .video-player {
+            width: 100%;
+            border-radius: 12px;
+            background: #000;
+        }
+
+        #featured-video {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border-radius: 12px;
+        }
+
+        #gallery-section {
+            margin-top: 60px;
+        }
+
+        #gallery-section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #00d4ff;
+            font-size: 2rem;
+        }
+
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(0, 212, 255, 0.3);
+            border-color: rgba(0, 212, 255, 0.5);
+        }
+
+        .thumbnail {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .thumbnail {
+            opacity: 0.8;
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        .gallery-item-video::before {
+            content: '▶';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            color: #00d4ff;
+            z-index: 2;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item-video:hover::before {
+            font-size: 4rem;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 1);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-active {
+            display: flex;
+            opacity: 1;
+        }
+
+        #modal-overlay {
+            padding: 20px;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+            background: rgba(10, 10, 15, 0.8);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.2);
+        }
+
+        #modal-video {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 12px;
+            background: #000;
+        }
+
+        .btn-close {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 212, 255, 0.2);
+            border: 2px solid #00d4ff;
+            color: #00d4ff;
+            font-size: 2rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-close:hover {
+            background: rgba(0, 212, 255, 0.4);
+            transform: rotate(90deg);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+        }
+
+        .lazy-loading {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .lazy-loaded {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            #page-title {
+                font-size: 2rem;
+                margin: 20px 0;
+            }
+
+            .masonry-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 15px;
+            }
+
+            .featured-video-wrapper {
+                padding: 15px;
+            }
+
+            .featured-video-wrapper h2 {
+                font-size: 1.4rem;
+            }
+
+            #gallery-section h2 {
+                font-size: 1.5rem;
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
+
+            .btn-close {
+                width: 40px;
+                height: 40px;
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+
+            .masonry-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #page-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="page-title">ערב הניגונים - גלריית זיכרונות</h1>
+
+        <section id="featured-section">
+            <div class="featured-video-wrapper">
+                <h2>השיר המשותף שלנו - 8:46 דקות של קסם</h2>
+                <video id="featured-video" class="video-player" controls preload="metadata">
+                    <source src="https://lh3.googleusercontent.com/pw/AP1GczODTUTONrEH0e8KCOzJUVfY-gWwPIrv3jMBZKb6aaXr3v-kp4MRKLRjNZzQON8L6-3tI5v5Ih5gMLbYd2E7CzmRaOl4Zx8eJH9hYTKB_aZT9q8Hk0Q=dv" type="video/mp4">
+                    הדפדפן שלך אינו תומך בהפעלת וידאו.
+                </video>
+            </div>
+        </section>
+
+        <section id="gallery-section">
+            <h2>גלריית תמונות וסרטונים</h2>
+            <div id="gallery-grid" class="masonry-grid">
+            </div>
+        </section>
+    </div>
+
+    <div id="modal-overlay" class="modal">
+        <div class="modal-content">
+            <button id="modal-close" class="btn-close" aria-label="סגור">×</button>
+            <video id="modal-video" class="video-player" controls preload="metadata">
+                <source src="" type="video/mp4">
+                הדפדפן שלך אינו תומך בהפעלת וידאו.
+            </video>
+        </div>
+    </div>
+
+    <script>
+        const FEATURED_VIDEO_URL = 'https://lh3.googleusercontent.com/pw/AP1GczODTUTONrEH0e8KCOzJUVfY-gWwPIrv3jMBZKb6aaXr3v-kp4MRKLRjNZzQON8L6-3tI5v5Ih5gMLbYd2E7CzmRaOl4Zx8eJH9hYTKB_aZT9q8Hk0Q';
+        const IMAGE_QUALITY_SUFFIX = '=w2048';
+        const VIDEO_QUALITY_SUFFIX = '=dv';
+
+        const GALLERY_ITEMS = [
+            {
+                id: 1,
+                type: 'photo',
+                url: 'https://lh3.googleusercontent.com/pw/AP1GczOXxjA9LNBOl1O1iYKY2Q1VlLc0lMvNi4LJXzj-fZ4oXKFUxGAexBfhPJV3UmQjZBPVWo1HcPkb_EvwfYIKwDGSLKvR8HX7kRBiICfz1xGx1P-e7Zw'
+            },
+            {
+                id: 2,
+                type: 'photo',
+                url: 'https://lh3.googleusercontent.com/pw/AP1GczMn-VvXYq0SZYKZQrb0S5vJMKfxWUZpYvV9NnNfH8MjK7Q4xPzBGpI_r5P1uX7YZHl9mLQ1BnqYtW6Vr1O8kXZQfGBZZN0L9P8mY6TYvQ3BZK2NZY'
+            },
+            {
+                id: 3,
+                type: 'video',
+                url: 'https://lh3.googleusercontent.com/pw/AP1GczP2VnHqB8RmY4KQvT0LpJfY9X1ZpvBnQmZ7Y8YvK4NpL3MqT6XjZ5Y2Q8RvN1K7YpM3XvZ9L4BvY6TqP1K8YpN2L5X7Y9MvQ3BpT6K4Y8NpL1X5Z7Y'
+            },
+            {
+                id: 4,
+                type: 'photo',
+                url: 'https://lh3.googleusercontent.com/pw/AP1GczNL7Y9XpB3K5MqV8T2YpQ4RvN6L1X8Y7MpQ3BvT5K9Y2NpL4X6Y8MvQ1BpT7K3Y9NpL2X5Y6MvQ4BpT8K1Y3NpL5X7Y9MvQ2BpT6K4Y8NpL1X5Z7Y'
+            },
+            {
+                id: 5,
+                type: 'video',
+                url: 'https://lh3.googleusercontent.com/pw/AP1GczPqY8NpL3X6Y5MvQ2BpT7K4Y9NpL1X8Y6MvQ3BpT5K2Y7NpL4X9Y8MvQ1BpT6K3Y5NpL2X7Y9MvQ4BpT8K1Y3NpL5X6Y7MvQ2BpT9K4Y8NpL1X5Z7Y'
+            },
+            {
+                id: 6,
+                type: 'photo',
+                url: 'https://lh3.googleusercontent.com/pw/AP1GczM5Y7NpL2X9Y6MvQ3BpT8K1Y4NpL5X7Y9MvQ2BpT6K3Y8NpL1X5Y7MvQ4BpT9K2Y6NpL3X8Y5MvQ1BpT7K4Y9NpL2X6Y8MvQ3BpT5K1Y7NpL4X9Z6Y'
+            },
+            {
+                id: 7,
+                type: 'video',
+                url: 'https://lh3.googleusercontent.com/pw/AP1GczOY6NpL4X8Y7MvQ1BpT5K2Y9NpL3X6Y8MvQ4BpT7K1Y5NpL2X9Y6MvQ3BpT8K4Y7NpL1X5Y9MvQ2BpT6K3Y8NpL4X7Y5MvQ1BpT9K2Y6NpL3X8Z5Y'
+            },
+            {
+                id: 8,
+                type: 'photo',
+                url: 'https://lh3.googleusercontent.com/pw/AP1GczP8Y5NpL3X7Y9MvQ2BpT6K4Y8NpL1X5Y7MvQ3BpT9K2Y6NpL4X8Y5MvQ1BpT7K3Y9NpL2X6Y8MvQ4BpT5K1Y7NpL3X9Y6MvQ2BpT8K4Y5NpL1X7Z9Y'
+            }
+        ];
+
+        function openModal(mediaUrl, isVideo) {
+            const modal = document.getElementById('modal-overlay');
+            const modalVideo = document.getElementById('modal-video');
+            const modalSource = modalVideo.querySelector('source');
+
+            if (isVideo) {
+                const videoUrl = mediaUrl + VIDEO_QUALITY_SUFFIX;
+                modalSource.src = videoUrl;
+                modalVideo.load();
+                modalVideo.style.display = 'block';
+            } else {
+                const imgElement = document.createElement('img');
+                imgElement.src = mediaUrl + IMAGE_QUALITY_SUFFIX;
+                imgElement.style.maxWidth = '100%';
+                imgElement.style.maxHeight = '80vh';
+                imgElement.style.borderRadius = '12px';
+                
+                if (modalVideo.nextElementSibling?.tagName === 'IMG') {
+                    modalVideo.nextElementSibling.remove();
+                }
+                modalVideo.style.display = 'none';
+                modalVideo.parentElement.appendChild(imgElement);
+            }
+
+            modal.classList.add('modal-active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal-overlay');
+            const modalVideo = document.getElementById('modal-video');
+            
+            modal.classList.remove('modal-active');
+            document.body.style.overflow = 'auto';
+            
+            modalVideo.pause();
+            modalVideo.currentTime = 0;
+            
+            const tempImg = modalVideo.parentElement.querySelector('img');
+            if (tempImg) {
+                tempImg.remove();
+            }
+            modalVideo.style.display = 'block';
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        }
+
+        function setupLazyLoading() {
+            const lazyImages = document.querySelectorAll('.lazy-loading');
+            
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.classList.add('lazy-loaded');
+                        observer.unobserve(img);
+                    }
+                });
+            }, {
+                rootMargin: '50px'
+            });
+
+            lazyImages.forEach(img => imageObserver.observe(img));
+        }
+
+        function initGallery() {
+            const galleryGrid = document.getElementById('gallery-grid');
+            
+            GALLERY_ITEMS.forEach(item => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = `gallery-item ${item.type === 'video' ? 'gallery-item-video' : 'gallery-item-photo'}`;
+                
+                const thumbnail = document.createElement('img');
+                thumbnail.className = 'thumbnail lazy-loading';
+                thumbnail.loading = 'lazy';
+                
+                if (item.type === 'video') {
+                    thumbnail.src = item.url + '=w600';
+                    thumbnail.alt = 'וידאו מערב הניגונים';
+                } else {
+                    thumbnail.src = item.url + '=w600';
+                    thumbnail.alt = 'תמונה מערב הניגונים';
+                }
+                
+                galleryItem.appendChild(thumbnail);
+                
+                galleryItem.addEventListener('click', () => {
+                    openModal(item.url, item.type === 'video');
+                });
+                
+                galleryGrid.appendChild(galleryItem);
+            });
+
+            setupLazyLoading();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initGallery();
+
+            const modalClose = document.getElementById('modal-close');
+            const modalOverlay = document.getElementById('modal-overlay');
+
+            modalClose.addEventListener('click', closeModal);
+
+            modalOverlay.addEventListener('click', (e) => {
+                if (e.target === modalOverlay) {
+                    closeModal();
+                }
+            });
+
+            document.addEventListener('keydown', handleKeyPress);
+        });
+    </script>
+</body>
+</html>
+```
